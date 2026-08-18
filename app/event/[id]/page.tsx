@@ -4,6 +4,7 @@ import EventDate from "@/components/event-date";
 import type { Event } from "@/lib/types";
 import type { Result } from "@/lib/errors";
 import { fetchEventById, getIdByUrl } from "@/data/events";
+import Favorite from "@/components/favorite";
 
 export async function generateMetadata({
   params,
@@ -48,6 +49,7 @@ export default async function EventPage({
         <h1 className="font-display text-fluid-2xl">{event.title}</h1>
         <p className="max-inline-[70ch] font-semibold">{event.description}</p>
       </header>
+      <Favorite id={eventId} />
       {event.schedule
         .filter((item) => item.startTime > new Date())
         .map((scheduleItem, index) => (
