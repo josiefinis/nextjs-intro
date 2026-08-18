@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "favorite-list";
 const DEFAULT_FAVORITES = "[]";
@@ -9,26 +9,27 @@ interface FavoriteProps {
 }
 
 export default function Favorite({ id }: FavoriteProps) {
-  // Lazy state initialiser
-  const [favorites, setFavorites] = useState(() => {
-    if (typeof window === "undefined") return DEFAULT_FAVORITES;
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? DEFAULT_FAVORITES);
+  const [isLiked, setIsLiked] = useState(false);
+
+  useEffect(() => {
+    const favorites = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) ?? DEFAULT_FAVORITES,
+    );
+    setIsLiked(favorites.includes(id));
   });
 
   function handleClick() {
+    const favorites = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) ?? DEFAULT_FAVORITES,
+    );
+
     const updated = favorites.includes(id)
       ? favorites.toSpliced(favorites.indexOf(id), 1)
       : [...favorites, id];
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    setFavorites(updated);
+    setIsLiked(updated.includes(id));
   }
 
-  return (
-    <button onClick={handleClick}>
-      {favorites.includes(id) ? "true" : "false"}
-    </button>
-  );
+  return <button onClick={handleClick}>{isLiked ? "true" : "false"}</button>;
 }
-
-// With help from https://nextjs.org/docs/app/guides/preventing-flash-before-hydration#syncing-with-react-state
