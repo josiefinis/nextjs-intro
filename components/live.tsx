@@ -5,13 +5,7 @@ import EventDate from "@/components/event-date";
 import { fetchEvents } from "@/data/events";
 import Pagination from "@/components/navigation/pagination";
 import Filter from "./navigation/filter";
-
-interface EventProps {
-  url: string;
-  title: string;
-  venue: string;
-  date: Date | undefined;
-}
+import Favorite from "./favorite";
 
 export default async function Live({
   currentPage,
@@ -80,7 +74,15 @@ export default async function Live({
   );
 }
 
-function Event({ url, title, venue, date }: EventProps) {
+interface EventProps {
+  id: string;
+  url: string;
+  title: string;
+  venue: string;
+  date: Date | undefined;
+}
+
+function Event({ id, url, title, venue, date }: EventProps) {
   return (
     <article className="grid grid-cols-1 md:grid-cols-[1fr_2fr_1fr] gap-4 md:gap-8 items-center text-fluid-lg uppercase text-center font-display text-gray-300">
       <header>
@@ -91,6 +93,7 @@ function Event({ url, title, venue, date }: EventProps) {
       <Button href={`/event/${url}`} className="mx-auto font-normal">
         More info
       </Button>
+      <Favorite id={id} />
     </article>
   );
 }
@@ -116,6 +119,7 @@ function EventGrid({
             arr.push(
               <Event
                 key={`${id}${i}`}
+                id={id}
                 url={url}
                 title={cleanTitle(title, venueName)}
                 venue={venueName}

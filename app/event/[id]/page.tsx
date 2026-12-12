@@ -5,6 +5,8 @@ import type { Event } from "@/lib/types";
 import type { Result } from "@/lib/errors";
 import { fetchEventById, getIdByUrl } from "@/data/events";
 import Favorite from "@/components/favorite";
+import { Suspense } from "react";
+import Loading from "@/components/loading";
 
 export async function generateMetadata({
   params,
@@ -49,7 +51,9 @@ export default async function EventPage({
         <h1 className="font-display text-fluid-2xl">{event.title}</h1>
         <p className="max-inline-[70ch] font-semibold">{event.description}</p>
       </header>
-      <Favorite id={eventId} />
+      <Suspense fallback={<Loading />}>
+        <Favorite id={eventId} />
+      </Suspense>
       {event.schedule
         .filter((item) => item.startTime > new Date())
         .map((scheduleItem, index) => (
